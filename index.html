@@ -194,6 +194,7 @@
         document.querySelectorAll('.slot-window').forEach((el) => {
           el.classList.remove('perfect', 'good')
         });
+        document.body.style.backgroundColor = '';
 
         const timer = setInterval(() => {
           index = (index + 1) % count;
@@ -238,19 +239,22 @@
       const imgSrc = imgTrack.children[imgIndex].querySelector('img').getAttribute('src') || '';
       const imgAlt = imgTrack.children[imgIndex].querySelector('img').getAttribute('alt') || '';
 
-      const isYellow =
+      const A =
         (text === '乃' && imgSrc === '0002.png') ||
         (text === '瀬' && imgSrc === '0004.png');
 
-      const isRed =
+      const B =
         (text === '瀬' && imgSrc === '0002.png') ||
         (text === '乃' && imgSrc === '0004.png');
 
-      const color = isYellow ? 'perfect' : isRed ? 'good' : '';
+      const color = A ? 'perfect' : B ? 'good' : '';
       if (color) {
         document.querySelectorAll('.slot-window').forEach((el) => {
           el.classList.add(color);
         });
+        if(color === 'perfect') {
+          document.body.style.backgroundColor = surnameColors[`音ノ${text}`] || '';
+        }
       }
       const lastNameEl = document.getElementById('last-name');
       const givenNameEl = document.getElementById('given-name');
