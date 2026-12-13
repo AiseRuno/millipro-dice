@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>音ノスロット</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 40px;
+    }
+
+    .slots {
+      display: flex;
+      gap: 12px;
+    }
+
+    .slot-window {
+      width: 160px;
+      height: 140px;
+      overflow: hidden;
+      border: 5px solid #777;
+      border-radius: 8px;
+    }
+
+    .slot-track {
+      transition: transform 0.16s linear;
+    }
+
+    .item {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .text-item {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .item img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    button {
+      padding: 10px 28px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 15px;
+    }
+
+.slot-window.perfect {
+  border-color: transparent;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(
+      45deg,
+      #ffd700 0%,
+      #ffffff 25%,
+      #e5b800 50%,
+      #fffef5 75%,
+      #ffd700 100%
+    ) border-box;
+  box-shadow: 0 0 14px rgba(255, 215, 0, 0.85), 0 0 24px rgba(255, 255, 255, 0.65);
+}
+
+.slot-window.good {
+  border-color: transparent;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(
+      45deg,
+      #00bfff 0%,
+      #ffffff 25%,
+      #008ecc 50%,
+      #f0fbff 75%,
+      #00bfff 100%
+    ) border-box;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.85), 0 0 26px rgba(0, 122, 255, 0.65);
+}
+  </style>
+</head>
+<body>
+
+  <div class="slots">
+    <div class="slot-window">
+      <div class="item text-item">音</div>
+    </div>
+
+    <div class="slot-window">
+      <div class="item text-item">ノ</div>
+    </div>
+
+    <div class="slot-window">
+      <div class="slot-track" id="textTrack">
+        <div class="item text-item">瀬</div>
+        <div class="item text-item">乃</div>
+      </div>
+    </div>
+
+    <div class="slot-window">
+      <div class="slot-track" id="imgTrack">
+        <div class="item"><img src="0001.png" alt="このみ"></div>
+        <div class="item"><img src="0002.png" alt="のの"></div>
+        <div class="item"><img src="0003.png" alt="でもんすぺーど"></div>
+        <div class="item"><img src="0004.png" alt="らこ"></div>
+        <div class="item"><img src="0005.png" alt="ゆら"></div>
+        <div class="item"><img src="0006.png" alt="こま"></div>
+        <div class="item"><img src="0007.png" alt="ツクリ"></div>
+        <div class="item"><img src="0008.png" alt="リズ"></div>
+        <div class="item"><img src="0009.png" alt="ぬふ"></div>
+        <div class="item"><img src="0010.png" alt="レイ"></div>
+        <div class="item"><img src="0011.png" alt="まほろ"></div>
+        <div class="item"><img src="0012.png" alt="あおい"></div>
+        <div class="item"><img src="0013.png" alt="マヨイ"></div>
+      </div>
+    </div>
+  </div>
+
+  <button id="btn">スタート</button>
+  <h1 id="result"><span id="last-name"></span><span id="given-name"></span></h1>
+
+  <script>
+    const btn = document.getElementById('btn');
+    const height = 140;
+    const slotWindows = [
+      document.getElementById('textTrack'),
+      document.getElementById('imgTrack')
+    ];
+
+    const surnameColors = {
+      '音ノ瀬': '#F7CB0E',
+      '音ノ乃': '#8575BF'
+    };
+    const nameColors = {
+      'このみ': '#75b1c0',
+      'のの': '#8575BF',
+      'でもんすぺーど': '#70152D',
+      'らこ': '#F7CB0E',
+      'ゆら': '#9BB7E9',
+      'こま': '#FFAB57',
+      'ツクリ': '#CDCADC',
+      'リズ': '#769595',
+      'ぬふ': '#F1B9BC',
+      'レイ': '#BBDAFA',
+      'まほろ': '#EF454A',
+      'あおい': '#AED056',
+      'マヨイ': '#EB6DD5'
+    };
+
+    function spinSlot(track) {
+      return new Promise((resolve) => {
+        const count = track.children.length;
+        let index = Number(track.dataset.index || 0);
+        const slotWindow = track.closest('.slot-window');
+        document.querySelectorAll('.slot-window').forEach((el) => {
+          el.classList.remove('perfect', 'good')
+        });
+
+        const timer = setInterval(() => {
+          index = (index + 1) % count;
+          track.dataset.index = index;
+          track.style.transition = index === 0 ? 'none' : 'transform 0.16s linear';
+          track.style.transform = `translateY(-${index * height}px)`;
+        }, 180);
+
+        setTimeout(() => {
+          clearInterval(timer);
+          index = (index + 1) % count;
+          const isReset = index === 0;
+          track.style.transition = isReset ? 'none' : 'transform 0.5s ease-out';
+          track.style.transform = `translateY(-${index * height}px)`;
+
+          setTimeout(() => {
+            resolve(slotWindow);
+          }, isReset ? 0 : 500);
+        }, 1000 + Math.random() * 2000);
+      });
+    }
+
+    btn.addEventListener('click', async () => {
+      await Promise.all([
+        spinSlot(document.getElementById('textTrack')),
+        spinSlot(document.getElementById('imgTrack'))
+      ]);
+
+      const textTrack = document.getElementById('textTrack');
+      const imgTrack = document.getElementById('imgTrack');
+
+      const textCount = textTrack.children.length;
+      const imgCount = imgTrack.children.length;
+
+      const rawTextIndex = Number(textTrack.dataset.index || 0);
+      const rawImgIndex = Number(imgTrack.dataset.index || 0);
+
+      const textIndex = (rawTextIndex - 1 + textCount) % textCount;
+      const imgIndex = (rawImgIndex + 1 + imgCount) % imgCount;
+
+      const text = textTrack.children[textIndex].textContent.trim();
+      const imgSrc = imgTrack.children[imgIndex].querySelector('img').getAttribute('src') || '';
+      const imgAlt = imgTrack.children[imgIndex].querySelector('img').getAttribute('alt') || '';
+
+      const isYellow =
+        (text === '乃' && imgSrc === '0002.png') ||
+        (text === '瀬' && imgSrc === '0004.png');
+
+      const isRed =
+        (text === '瀬' && imgSrc === '0002.png') ||
+        (text === '乃' && imgSrc === '0004.png');
+
+      const color = isYellow ? 'perfect' : isRed ? 'good' : '';
+      if (color) {
+        document.querySelectorAll('.slot-window').forEach((el) => {
+          el.classList.add(color);
+        });
+      }
+      const lastNameEl = document.getElementById('last-name');
+      const givenNameEl = document.getElementById('given-name');
+
+      lastNameEl.textContent = `音ノ${text}`;
+      lastNameEl.style.color = surnameColors[`音ノ${text}`] || '';
+
+      givenNameEl.textContent = imgAlt;
+      givenNameEl.style.color = nameColors[imgAlt] || '';
+    });
+  </script>
+
+</body>
+</html>
