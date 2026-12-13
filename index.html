@@ -4,14 +4,23 @@
   <meta charset="UTF-8">
   <title>音ノスロット</title>
   <style>
+    body * {
+      margin: 20px;
+    }
+
     body {
-      background: #adf;
+      background: #037;
       font-family: sans-serif;
       display: flex;
       flex-direction: column;
+      justify-content: center;
       align-items: center;
-      gap: 16px;
       padding: 40px;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      padding: 0;
+      margin: 0;
     }
 
     .slots {
@@ -25,10 +34,13 @@
       overflow: hidden;
       border: 5px solid #777;
       border-radius: 8px;
+      background: #fff;
+      margin: 5px;
     }
 
     .slot-track {
       transition: transform 0.16s linear;
+      margin: 0;
     }
 
     .item {
@@ -36,6 +48,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      margin: 0;
     }
 
     .text-item {
@@ -51,11 +64,27 @@
     }
 
     button {
+      background: #fff;
       padding: 10px 28px;
       font-size: 16px;
       cursor: pointer;
       border: none;
       border-radius: 15px;
+    }
+
+    #result {
+      width: 400px;
+      height: 50px;
+      background: #fff;
+      padding: 15px;
+      border-radius: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #result * {
+      margin: 0;
     }
 
 .slot-window.perfect {
@@ -111,7 +140,7 @@
       <div class="slot-track" id="imgTrack">
         <div class="item"><img src="0001.png" alt="このみ"></div>
         <div class="item"><img src="0002.png" alt="のの"></div>
-        <div class="item"><img src="0003.png" alt="でもんすぺーど"></div>
+        <div class="item"><img src="0003.png" alt="・でもんすぺーど"></div>
         <div class="item"><img src="0004.png" alt="らこ"></div>
         <div class="item"><img src="0005.png" alt="ゆら"></div>
         <div class="item"><img src="0006.png" alt="こま"></div>
@@ -144,7 +173,7 @@
     const nameColors = {
       'このみ': '#75b1c0',
       'のの': '#8575BF',
-      'でもんすぺーど': '#70152D',
+      '・でもんすぺーど': '#70152D',
       'らこ': '#F7CB0E',
       'ゆら': '#9BB7E9',
       'こま': '#FFAB57',
